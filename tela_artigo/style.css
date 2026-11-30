@@ -1,0 +1,119 @@
+/* Telas de artigo: usam as cores e botões de ../tela_principal/style.css */
+
+.pagina-artigo {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+.voltar {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: var(--cor-texto-claro);
+}
+
+.voltar:hover {
+  color: var(--cor-marinho);
+  text-decoration: underline;
+}
+
+.pagina-artigo h1 {
+  font-family: var(--fonte-serifada);
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--cor-marinho);
+  margin-bottom: 8px;
+}
+
+.subtitulo,
+.dica {
+  color: var(--cor-texto-claro);
+  font-size: 14px;
+}
+
+.dica {
+  font-weight: normal;
+}
+
+.formulario-artigo {
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+}
+
+.formulario-artigo label {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.formulario-artigo input,
+.formulario-artigo textarea {
+  font: inherit;
+  font-size: 16px; /* evita zoom automático do iOS */
+  padding: 10px 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.formulario-artigo textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.formulario-artigo input:focus-visible,
+.formulario-artigo textarea:focus-visible {
+  outline: 2px solid var(--cor-marinho);
+  outline-offset: 1px;
+}
+
+.campo-emoji {
+  width: 90px;
+}
+
+.formulario-artigo .botao {
+  align-self: flex-start;
+}
+
+.mensagem--erro {
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+
+.mensagem--erro:empty {
+  display: none;
+}
+
+.mensagem--erro a {
+  text-decoration: underline;
+}
+
+.artigo__emoji {
+  font-size: 56px;
+  margin-bottom: 8px;
+}
+
+.artigo__info {
+  color: var(--cor-texto-claro);
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+.artigo__resumo {
+  font-size: 18px;
+  line-height: 1.5;
+  font-style: italic;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.artigo__conteudo {
+  font-size: 16px;
+  line-height: 1.75;
+  white-space: pre-wrap; /* respeita as quebras de linha digitadas */
+  overflow-wrap: anywhere;
+}

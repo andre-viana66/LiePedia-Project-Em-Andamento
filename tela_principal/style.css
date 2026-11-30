@@ -475,3 +475,78 @@ button:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== ARTIGOS DO BANCO: artigo do dia, busca e saudação ===== */
+
+[hidden] {
+  display: none !important; /* garante que hidden vença o display dos .botao */
+}
+
+.barra-superior__ola {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cor-marinho);
+}
+
+button.secao-destaque__ver-todos {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.artigo-do-dia {
+  margin-bottom: 32px;
+}
+
+.artigo-do-dia h3 {
+  font-family: var(--fonte-serifada);
+  font-size: 20px;
+  color: var(--cor-marinho);
+  margin-bottom: 14px;
+}
+
+.artigo-do-dia__cartao {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-fundo-suave);
+  transition: border-color 0.15s ease;
+}
+
+.artigo-do-dia__cartao:hover {
+  border-color: var(--cor-marinho);
+}
+
+.artigo-do-dia__emoji {
+  font-size: 44px;
+  flex-shrink: 0;
+}
+
+.artigo-do-dia__cartao strong {
+  display: block;
+  font-size: 17px;
+  color: var(--cor-marinho);
+  margin-bottom: 4px;
+}
+
+.artigo-do-dia__resumo,
+.artigo-do-dia__autor {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cor-texto-claro);
+}
+
+.artigo-do-dia__autor {
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.cartao-artigo__corpo h4 a:hover {
+  text-decoration: underline;
+}

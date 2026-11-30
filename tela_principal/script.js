@@ -1,100 +1,57 @@
 /* ===========================================================
-   Liepedia — script.js
-   ===========================================================
-   Lógica da página principal.
-
-   IMPORTANTE (mesma lógica de sempre):
-
-   - O site ainda não tem back-end/banco de dados de verdade.
-     Os "artigos" ficam guardados no localStorage do navegador.
-   - No primeiro acesso o array de artigos está vazio ([]), então
-     a seção "Artigos em destaque" nasce mostrando um estado
-     vazio, convidando a pessoa a criar o primeiro artigo.
-   - Quando alguém "publicar" (via LiePedia.publicarArtigo), o
-     card entra na grade automaticamente.
-   - Pra funcionar de verdade com vários usuários em máquinas
-     diferentes, precisa de um back-end real (Node.js, PHP,
-     Firebase etc.) com banco de dados — o localStorage é só uma
-     simulação local pra testar a interface agora.
+   Liepedia — script.js (página principal)
+   Os artigos vêm do banco (Supabase) através do artigos.php:
+   - sem busca: artigos recentes + artigo do dia + quem está logado
+   - com busca: só os resultados da pesquisa
    =========================================================== */
 
-const CHAVE_ARMAZENAMENTO = "liepedia_artigos";
-
-/* ---------- Acesso aos dados ---------- */
-
-function obterArtigos() {
-  const bruto = localStorage.getItem(CHAVE_ARMAZENAMENTO);
-  if (!bruto) return [];
-  try {
-    return JSON.parse(bruto);
-  } catch (e) {
-    console.error("Não foi possível ler os artigos salvos:", e);
-    return [];
-  }
-}
-
-function salvarArtigos(artigos) {
-  localStorage.setItem(CHAVE_ARMAZENAMENTO, JSON.stringify(artigos));
-}
-
-/**
- * Publica um novo artigo e atualiza a página na hora.
- * No futuro, chamem essa função a partir do formulário de
- * "Criar artigo" (depois que o usuário estiver logado).
- *
- * @param {Object} artigo
- * @param {string} artigo.titulo
- * @param {string} artigo.resumo
- * @param {string} [artigo.emoji] - emoji usado como imagem do card (enquanto não há upload de imagem)
- */
-function publicarArtigo({ titulo, resumo, emoji = "📄" }) {
-  if (!titulo || !resumo) {
-    console.warn("Título e resumo são obrigatórios para publicar um artigo.");
-    return;
-  }
-
-  const artigos = obterArtigos();
-  artigos.push({
-    titulo,
-    resumo,
-    emoji,
-    dataPublicacao: new Date().toISOString(),
-  });
-
-  salvarArtigos(artigos);
-  renderizarPagina();
+function buscarDados(corpo) {
+  return fetch("artigos.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(corpo),
+  }).then((resposta) => resposta.json());
 }
 
 /* ---------- Renderização ---------- */
 
-function renderizarPagina() {
-  const artigos = obterArtigos();
-  renderizarArtigosDestaque(artigos);
+function carregarPagina() {
+  buscarDados({})
+    .then((data) => {
+      if (!data.sucesso) throw new Error(data.mensagem);
+      document.getElementById("tituloGrade").textContent = "Artigos em destaque";
+      document.getElementById("limparBusca").hidden = true;
+      renderizarCartoes(data.recentes, "vazio");
+      renderizarArtigoDoDia(data.artigoDoDia);
+      renderizarUsuario(data.usuario);
+    })
+    .catch(mostrarErroCarregamento);
 }
 
-function renderizarArtigosDestaque(artigos) {
+function linkDoArtigo(id) {
+  return "../tela_artigo/artigo.html?id=" + encodeURIComponent(id);
+}
+
+function renderizarCartoes(artigos, tipoVazio) {
   const grade = document.getElementById("grade-destaque");
 
   if (artigos.length === 0) {
-    grade.innerHTML = `
-      <div class="estado-vazio">
-        <p>Nenhum artigo foi publicado ainda.<br>
-        Crie uma conta e seja o primeiro a espalhar uma mentira por aqui!</p>
-        <a href="../tela_cadastro/cadastro-index.html" class="botao botao--solido">Criar conta</a>
-      </div>`;
+    grade.innerHTML = tipoVazio === "busca"
+      ? `<div class="estado-vazio"><p>Nenhum artigo encontrado. Que tal inventar um?</p>
+           <a href="../tela_artigo/criar_artigo.html" class="botao botao--solido">Criar artigo</a></div>`
+      : `<div class="estado-vazio"><p>Nenhum artigo foi publicado ainda.<br>
+           Seja o primeiro a espalhar uma mentira por aqui!</p>
+           <a href="../tela_artigo/criar_artigo.html" class="botao botao--solido">Criar artigo</a></div>`;
     return;
   }
 
-  // mostra os 4 artigos mais recentes
-  const recentes = [...artigos].reverse().slice(0, 4);
-
-  grade.innerHTML = recentes
+  grade.innerHTML = artigos
     .map(
       (a) => `
       <article class="cartao-artigo">
-        <div class="cartao-artigo__imagem">${escaparHtml(a.emoji || "📄")}</div>
+        <div class="cartao-artigo__imagem" aria-hidden="true">${escaparHtml(a.emoji || "📄")}</div>
         <div class="cartao-artigo__corpo">
-          <h4><a href="#">${escaparHtml(a.titulo)}</a></h4>
+          <h4><a href="${linkDoArtigo(a.id)}">${escaparHtml(a.titulo)}</a></h4>
           <p>${escaparHtml(a.resumo)}</p>
         </div>
       </article>`
@@ -102,34 +59,63 @@ function renderizarArtigosDestaque(artigos) {
     .join("");
 }
 
-/* ---------- Busca (exemplo simples) ---------- */
+function renderizarArtigoDoDia(artigo) {
+  const secao = document.getElementById("artigoDoDia");
+  if (!artigo) { secao.hidden = true; return; }
+  // textContent em vez de innerHTML: o texto do usuário nunca vira HTML
+  document.getElementById("artigoDoDiaLink").href = linkDoArtigo(artigo.id);
+  document.getElementById("artigoDoDiaEmoji").textContent = artigo.emoji || "📄";
+  document.getElementById("artigoDoDiaTitulo").textContent = artigo.titulo;
+  document.getElementById("artigoDoDiaResumo").textContent = artigo.resumo;
+  document.getElementById("artigoDoDiaAutor").textContent = "por " + artigo.autor;
+  secao.hidden = false;
+}
+
+function renderizarUsuario(nome) {
+  if (!nome) return;
+  document.getElementById("linkEntrar").hidden = true;
+  document.getElementById("linkCriarConta").hidden = true;
+  const saudacao = document.getElementById("saudacao");
+  saudacao.textContent = "Olá, " + nome;
+  saudacao.hidden = false;
+}
+
+function mostrarErroCarregamento(erro) {
+  console.error("Erro ao carregar artigos:", erro);
+  document.getElementById("grade-destaque").innerHTML =
+    `<div class="estado-vazio"><p>Não foi possível carregar os artigos. Atualize a página.</p></div>`;
+}
+
+/* ---------- Busca ---------- */
 
 function configurarBusca() {
   const campo = document.getElementById("campoBusca");
   const botao = document.getElementById("botaoBusca");
+  const limpar = document.getElementById("limparBusca");
 
   function pesquisar() {
-    const termo = campo.value.trim().toLowerCase();
-    if (!termo) return;
+    const termo = campo.value.trim();
+    if (!termo) { carregarPagina(); return; }
 
-    const artigos = obterArtigos();
-    const encontrados = artigos.filter((a) =>
-      a.titulo.toLowerCase().includes(termo)
-    );
-
-    if (encontrados.length === 0) {
-      alert(`Nenhum artigo encontrado para "${termo}".`);
-    } else {
-      alert(
-        `Encontrados ${encontrados.length} artigo(s):\n` +
-          encontrados.map((a) => "- " + a.titulo).join("\n")
-      );
-    }
+    buscarDados({ busca: termo })
+      .then((data) => {
+        if (!data.sucesso) throw new Error(data.mensagem);
+        document.getElementById("tituloGrade").textContent = `Resultados para "${termo}"`;
+        limpar.hidden = false;
+        renderizarCartoes(data.resultados, "busca");
+        document.getElementById("artigosDestaque").scrollIntoView({ behavior: "smooth" });
+      })
+      .catch(mostrarErroCarregamento);
   }
 
   botao.addEventListener("click", pesquisar);
   campo.addEventListener("keydown", (e) => {
     if (e.key === "Enter") pesquisar();
+  });
+  limpar.addEventListener("click", () => {
+    campo.value = "";
+    carregarPagina();
+    campo.focus();
   });
 }
 
@@ -198,26 +184,7 @@ function configurarMenuMobile() {
 /* ---------- Inicialização ---------- */
 
 document.addEventListener("DOMContentLoaded", () => {
-  renderizarPagina();
+  carregarPagina();
   configurarBusca();
   configurarMenuMobile();
 });
-
-/* Expõe as funções para você testar no console do navegador
-   ou conectar depois ao formulário "Criar artigo". Exemplo, no
-   console do navegador (F12 > Console):
-
-   LiePedia.publicarArtigo({
-     titulo: "A Lua é feita de queijo",
-     resumo: "Cientistas insistem que é rocha, mas a verdadeira composição lunar é...",
-     emoji: "🌕"
-   });
-*/
-window.LiePedia = {
-  publicarArtigo,
-  listarArtigos: obterArtigos,
-  limparArtigos: () => {
-    localStorage.removeItem(CHAVE_ARMAZENAMENTO);
-    renderizarPagina();
-  },
-};

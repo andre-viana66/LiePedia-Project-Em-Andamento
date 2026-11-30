@@ -9,6 +9,9 @@ $permitidos = [
     'tela_esqueceu_senha/esqueceu_senha',
     'tela_esqueceu_senha/tela_troca_de_senha/troca_de_senha',
     'tela_esqueceu_senha/tela_validacao_token/validacao_token',
+    'tela_principal/artigos',
+    'tela_artigo/criar_artigo',
+    'tela_artigo/artigo',
 ];
 
 $arquivo = $_GET['arquivo'] ?? '';

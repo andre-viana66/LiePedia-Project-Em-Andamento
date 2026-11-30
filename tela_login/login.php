@@ -2,6 +2,7 @@
 
 header('Content-Type: application/json'); // Define o tipo de conteúdo da resposta como JSON
 require_once '../config/database.php'; // Inclui o arquivo de configuração do banco de dados
+require_once '../config/sessao.php'; // Funções para lembrar quem fez login
 $dados = json_decode(file_get_contents("php://input"), true); // Decodifica os dados JSON recebidos na requisição
 
 
@@ -67,11 +68,12 @@ if (!preg_match('/[\W_]/', $senha)) { //verifica se a senha contém pelo menos u
 $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
 
 try{
-    $smt = $pdo->prepare("SELECT senha FROM usuarios WHERE email = :email"); // Busca o hash da senha salvo para esse email
+    $smt = $pdo->prepare("SELECT id, senha FROM usuarios WHERE email = :email"); // Busca o id e o hash da senha salvo para esse email
     $smt->execute(['email' => $email]); // Executa a consulta SQL com os parâmetros fornecidos
-    $hashSalvo = $smt->fetchColumn();
+    $usuario = $smt->fetch(PDO::FETCH_ASSOC);
 
-    if ($hashSalvo && password_verify($senha, $hashSalvo)){ // Compara a senha digitada com o hash salvo no cadastro
+    if ($usuario && password_verify($senha, $usuario['senha'])){ // Compara a senha digitada com o hash salvo no cadastro
+        criarSessao($pdo, $usuario['id']); // Guarda o login num cookie para o site saber quem é o autor dos artigos
         echo json_encode([
             'sucesso' => true,
             'mensagem' => 'Login feito com sucesso'

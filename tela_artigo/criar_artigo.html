@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liepedia — Criar artigo</title>
+  <link rel="stylesheet" href="../tela_principal/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="pagina-artigo">
+    <a href="../tela_principal/liepedia.html" class="voltar">← Voltar para a Liepedia</a>
+    <h1>Criar artigo</h1>
+    <p class="subtitulo">Invente com capricho: quanto mais convincente, melhor a mentira.</p>
+
+    <form id="FormularioArtigo" class="formulario-artigo" novalidate>
+      <label for="titulo">Título</label>
+      <input id="titulo" maxlength="120" required placeholder="Ex.: A Lua é feita de queijo">
+
+      <label for="resumo">Resumo <span class="dica">(aparece no cartão da página inicial)</span></label>
+      <input id="resumo" maxlength="300" required>
+
+      <label for="emoji">Emoji do cartão <span class="dica">(opcional)</span></label>
+      <input id="emoji" maxlength="8" placeholder="📄" class="campo-emoji">
+
+      <label for="conteudo">Conteúdo</label>
+      <textarea id="conteudo" rows="12" required></textarea>
+
+      <p id="MensagemErro" class="mensagem mensagem--erro" role="alert"></p>
+      <button type="submit" class="botao botao--solido botao--grande">Publicar artigo</button>
+    </form>
+  </main>
+  <script src="criar_artigo.js"></script>
+</body>
+</html>

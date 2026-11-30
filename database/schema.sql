@@ -51,3 +51,30 @@ ALTER TABLE senha_utilizada ENABLE ROW LEVEL SECURITY;
 GRANT SELECT, INSERT, UPDATE, DELETE ON senha_utilizada TO liepedia_app;
 GRANT USAGE, SELECT ON SEQUENCE senha_utilizada_id_seq TO liepedia_app; 
 CREATE POLICY app_acesso_total ON senha_utilizada FOR ALL TO liepedia_app USING (true) WITH CHECK (true);
+
+
+-- Artigos publicados pelos usuários
+CREATE TABLE IF NOT EXISTS artigos (
+    id         SERIAL PRIMARY KEY,
+    usuario_id INTEGER      NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+    titulo     VARCHAR(120) NOT NULL,
+    resumo     VARCHAR(300) NOT NULL,
+    conteudo   TEXT         NOT NULL,
+    emoji      VARCHAR(16)  NOT NULL DEFAULT '📄',
+    criado_em  TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS artigos_criado_em_idx ON artigos(criado_em DESC);
+ALTER TABLE artigos ENABLE ROW LEVEL SECURITY;
+GRANT SELECT, INSERT, UPDATE, DELETE ON artigos TO liepedia_app;
+GRANT USAGE, SELECT ON SEQUENCE artigos_id_seq TO liepedia_app;
+CREATE POLICY app_acesso_total ON artigos FOR ALL TO liepedia_app USING (true) WITH CHECK (true);
+
+-- Logins ativos (cookie liepedia_sessao). Guarda só o hash do token.
+CREATE TABLE IF NOT EXISTS sessoes (
+    token_hash VARCHAR(64) PRIMARY KEY,
+    usuario_id INTEGER     NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+    criado_em  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+ALTER TABLE sessoes ENABLE ROW LEVEL SECURITY;
+GRANT SELECT, INSERT, UPDATE, DELETE ON sessoes TO liepedia_app;
+CREATE POLICY app_acesso_total ON sessoes FOR ALL TO liepedia_app USING (true) WITH CHECK (true);
