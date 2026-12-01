@@ -5,11 +5,16 @@
 // Ao criar um novo arquivo .php que o front-end chama, adicione-o nesta lista.
 $permitidos = [
     'tela_login/login',
+    'tela_login/logout',
     'tela_cadastro/cadastro',
     'tela_esqueceu_senha/esqueceu_senha',
     'tela_esqueceu_senha/tela_troca_de_senha/troca_de_senha',
     'tela_esqueceu_senha/tela_validacao_token/validacao_token',
     'tela_principal/artigos',
+    'tela_artigo/editar_artigo',
+    'tela_artigo/excluir_artigo',
+    'tela_artigo/imagem',
+    'tela_admin/admin_artigos',
     'tela_artigo/criar_artigo',
     'tela_artigo/artigo',
 ];

@@ -128,7 +128,7 @@ h1, h2, h3 {
 
 .barra-superior__logo p {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--cor-texto-claro);
 }
 
@@ -168,6 +168,7 @@ h1, h2, h3 {
 
 .barra-superior__conta {
   display: flex;
+  align-items: center;
   gap: 10px;
   flex-shrink: 0;
 }
@@ -194,7 +195,7 @@ button:focus-visible {
   padding: 24px 16px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   min-height: 520px;
 }
 
@@ -229,11 +230,11 @@ button:focus-visible {
 }
 
 .caixa-citacao {
-  margin: 24px 4px 0;
+  margin: 24px 0 0;
   padding: 16px;
   background: var(--cor-fundo-suave);
   border-radius: var(--raio);
-  border-left: 3px solid var(--cor-marinho);
+  border: 1px solid var(--cor-borda);
 }
 
 .caixa-citacao__aspas {
@@ -549,4 +550,177 @@ button.secao-destaque__ver-todos {
 
 .cartao-artigo__corpo h4 a:hover {
   text-decoration: underline;
+}
+
+/* Fotos dos artigos */
+.barra-superior__ola {
+  white-space: nowrap;
+}
+
+.cartao-artigo__imagem {
+  padding: 0;
+  overflow: hidden;
+}
+
+.cartao-artigo__imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.artigo-do-dia__foto {
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* ===== REFINAMENTO (prévia impeccable): hierarquia, estados e acabamento ===== */
+
+/* Seleção e foco com a paleta da marca, não com o padrão do navegador */
+::selection {
+  background: var(--cor-marinho);
+  color: #fff;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--cor-azul);
+  outline-offset: 3px;
+}
+
+/* Respiro: mais espaço acima de cada seção do que abaixo do título */
+.artigo-do-dia {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.secao-destaque {
+  margin-top: 8px;
+}
+
+.secao-destaque__cabecalho {
+  margin-bottom: 20px;
+}
+
+/* Cartões: imagem em proporção fixa, título com hierarquia clara, borda que reage ao toque */
+.secao-destaque__grade {
+  gap: 20px;
+}
+
+.cartao-artigo {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cartao-artigo:hover {
+  border-color: var(--cor-marinho);
+  box-shadow: 0 10px 24px -14px rgba(20, 32, 58, 0.35);
+}
+
+.cartao-artigo__imagem {
+  height: 124px;
+  background: #eef2fa;
+}
+
+.cartao-artigo__corpo {
+  padding: 16px 16px 18px;
+}
+
+.cartao-artigo__corpo h4 {
+  font-size: 16px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+  font-family: var(--fonte-serifada);
+}
+
+.cartao-artigo__corpo p {
+  font-size: 13px;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Artigo do dia: foco visível e borda que mostra que é clicável */
+.artigo-do-dia__cartao {
+  padding: 20px 22px;
+}
+
+.artigo-do-dia__cartao:focus-visible {
+  outline-offset: 4px;
+}
+
+.artigo-do-dia__cartao strong {
+  font-family: var(--fonte-serifada);
+  font-size: 19px;
+}
+
+/* Estado vazio: o convite fica no centro com respiro */
+.estado-vazio {
+  padding: 48px 24px;
+}
+
+/* Ícones SVG (no lugar dos emojis) */
+.icone {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+  flex-shrink: 0;
+}
+
+.barra-lateral__nav a span {
+  display: inline-flex;
+  width: 20px;
+  justify-content: center;
+  color: var(--cor-marinho);
+}
+
+.barra-superior__busca button {
+  color: var(--cor-texto-claro);
+}
+
+.cartao-artigo__imagem {
+  color: #6b7f9e;
+}
+
+.cartao-artigo__imagem .icone {
+  width: 44px;
+  height: 44px;
+  stroke-width: 1.4;
+}
+
+.artigo-do-dia__emoji {
+  color: #6b7f9e;
+  display: flex;
+  align-items: center;
+}
+
+.artigo-do-dia__emoji .icone {
+  width: 44px;
+  height: 44px;
+  stroke-width: 1.4;
+}
+
+/* O campo de busca já tem o contorno do próprio container (focus-within); o contorno interno duplicava */
+.barra-superior__busca input:focus-visible {
+  outline: none;
+}
+
+/* Foco da busca em preto, igual aos campos das telas de login e cadastro */
+.barra-superior__busca:focus-within {
+  outline-color: #1f1f1f;
+}
+
+/* Entrar em negrito, igual a Criar conta */
+.barra-superior__conta .botao {
+  font-weight: 700;
 }

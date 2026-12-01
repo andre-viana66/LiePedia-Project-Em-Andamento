@@ -5,7 +5,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
     usuario   VARCHAR(20)  NOT NULL UNIQUE,
     email     VARCHAR(255) NOT NULL UNIQUE,
     senha     VARCHAR(255) NOT NULL, -- hash gerado por password_hash() no PHP
-    criado_em TIMESTAMPTZ  NOT NULL DEFAULT now()
+    criado_em TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    admin     BOOLEAN      NOT NULL DEFAULT false -- administradores gerenciam os artigos de todos
 );
 
 CREATE TABLE IF NOT EXISTS token_redefinicao (
@@ -61,6 +62,7 @@ CREATE TABLE IF NOT EXISTS artigos (
     resumo     VARCHAR(300) NOT NULL,
     conteudo   TEXT         NOT NULL,
     emoji      VARCHAR(16)  NOT NULL DEFAULT '📄',
+    imagem     TEXT,        -- data URL (base64) da imagem opcional; a Vercel não guarda arquivos no disco
     criado_em  TIMESTAMPTZ  NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS artigos_criado_em_idx ON artigos(criado_em DESC);
@@ -78,3 +80,6 @@ CREATE TABLE IF NOT EXISTS sessoes (
 ALTER TABLE sessoes ENABLE ROW LEVEL SECURITY;
 GRANT SELECT, INSERT, UPDATE, DELETE ON sessoes TO liepedia_app;
 CREATE POLICY app_acesso_total ON sessoes FOR ALL TO liepedia_app USING (true) WITH CHECK (true);
+
+-- Para tornar alguém administrador (rode no SQL Editor do Supabase, trocando o e-mail):
+-- UPDATE usuarios SET admin = true WHERE email = 'seu@email.com';

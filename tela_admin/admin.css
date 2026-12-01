@@ -1,0 +1,47 @@
+/* Painel do administrador: tabela simples, no mesmo visual das outras telas */
+
+.tabela-wrapper {
+  overflow-x: auto; /* no celular a tabela rola para o lado em vez de quebrar o layout */
+  margin-top: 24px;
+}
+
+.tabela-admin {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabela-admin th,
+.tabela-admin td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--cor-borda);
+  vertical-align: middle;
+}
+
+.tabela-admin th {
+  color: var(--cor-texto-claro);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.tabela-admin td a {
+  color: var(--cor-marinho);
+  text-decoration: underline;
+}
+
+.tabela-admin .acoes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tabela-admin .acoes .botao {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.tabela-admin .acoes .excluir {
+  color: #dc2626;
+  border-color: #dc2626;
+}

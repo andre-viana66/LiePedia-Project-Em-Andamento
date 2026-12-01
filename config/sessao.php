@@ -16,14 +16,40 @@ function criarSessao(PDO $pdo, int $usuarioId): void {
     ]);
 }
 
-// Devolve ['id' => ..., 'usuario' => ...] de quem está logado, ou null.
+// Devolve ['id', 'usuario', 'admin'] de quem está logado, ou null.
 function usuarioLogado(PDO $pdo): ?array {
     $token = $_COOKIE[COOKIE_SESSAO] ?? '';
     if ($token === '') return null;
     $smt = $pdo->prepare("
-        SELECT u.id, u.usuario FROM sessoes s JOIN usuarios u ON u.id = s.usuario_id
+        SELECT u.id, u.usuario, CASE WHEN u.admin THEN 1 ELSE 0 END AS admin
+        FROM sessoes s JOIN usuarios u ON u.id = s.usuario_id
         WHERE s.token_hash = :hash AND s.criado_em > now() - interval '30 days'
     ");
     $smt->execute(['hash' => hash('sha256', $token)]);
-    return $smt->fetch(PDO::FETCH_ASSOC) ?: null;
+    $usuario = $smt->fetch(PDO::FETCH_ASSOC);
+    if (!$usuario) return null;
+    $usuario['id'] = (int) $usuario['id'];
+    $usuario['admin'] = (int) $usuario['admin'] === 1; // vira true/false de verdade
+    return $usuario;
+}
+
+// Dono do artigo ou administrador pode editar e excluir
+function podeGerenciar(?array $usuario, int $autorId): bool {
+    return $usuario !== null && ($usuario['admin'] || $usuario['id'] === $autorId);
+}
+
+// Apaga a sessão no banco e manda o navegador esquecer o cookie.
+function encerrarSessao(PDO $pdo): void {
+    $token = $_COOKIE[COOKIE_SESSAO] ?? '';
+    if ($token !== '') {
+        $pdo->prepare("DELETE FROM sessoes WHERE token_hash = :hash")
+            ->execute(['hash' => hash('sha256', $token)]);
+    }
+    setcookie(COOKIE_SESSAO, '', [ // mesmos path/flags do cookie original; data no passado = apagar
+        'expires'  => time() - 3600,
+        'path'     => '/',
+        'httponly' => true,
+        'secure'   => (bool) getenv('VERCEL'),
+        'samesite' => 'Lax',
+    ]);
 }

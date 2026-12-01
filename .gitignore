@@ -20,3 +20,6 @@ backend/config/database.php
 
 # Pasta com cópias de senhas (nunca subir)
 _env/
+
+# Entrega para a professora (zip e PDFs gerados; não sobe para o GitHub)
+entrega/

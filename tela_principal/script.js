@@ -1,3 +1,6 @@
+/* Ícone padrão de artigo (sem foto): desenho SVG em vez de emoji */
+const ICONE_ARTIGO = '<svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>';
+
 /* ===========================================================
    Liepedia — script.js (página principal)
    Os artigos vêm do banco (Supabase) através do artigos.php:
@@ -23,7 +26,7 @@ function carregarPagina() {
       document.getElementById("limparBusca").hidden = true;
       renderizarCartoes(data.recentes, "vazio");
       renderizarArtigoDoDia(data.artigoDoDia);
-      renderizarUsuario(data.usuario);
+      renderizarUsuario(data.usuario, data.admin);
     })
     .catch(mostrarErroCarregamento);
 }
@@ -49,7 +52,7 @@ function renderizarCartoes(artigos, tipoVazio) {
     .map(
       (a) => `
       <article class="cartao-artigo">
-        <div class="cartao-artigo__imagem" aria-hidden="true">${escaparHtml(a.emoji || "📄")}</div>
+        <div class="cartao-artigo__imagem" aria-hidden="true">${a.temImagem ? `<img src="../tela_artigo/imagem.php?id=${Number(a.id)}" alt="">` : ICONE_ARTIGO}</div>
         <div class="cartao-artigo__corpo">
           <h4><a href="${linkDoArtigo(a.id)}">${escaparHtml(a.titulo)}</a></h4>
           <p>${escaparHtml(a.resumo)}</p>
@@ -64,20 +67,43 @@ function renderizarArtigoDoDia(artigo) {
   if (!artigo) { secao.hidden = true; return; }
   // textContent em vez de innerHTML: o texto do usuário nunca vira HTML
   document.getElementById("artigoDoDiaLink").href = linkDoArtigo(artigo.id);
-  document.getElementById("artigoDoDiaEmoji").textContent = artigo.emoji || "📄";
+  const emojiEl = document.getElementById("artigoDoDiaEmoji");
+  emojiEl.textContent = "";
+  if (artigo.temImagem) {
+    const img = document.createElement("img");
+    img.src = "../tela_artigo/imagem.php?id=" + Number(artigo.id);
+    img.alt = "";
+    img.className = "artigo-do-dia__foto";
+    emojiEl.appendChild(img);
+  } else {
+    emojiEl.innerHTML = ICONE_ARTIGO;
+  }
   document.getElementById("artigoDoDiaTitulo").textContent = artigo.titulo;
   document.getElementById("artigoDoDiaResumo").textContent = artigo.resumo;
   document.getElementById("artigoDoDiaAutor").textContent = "por " + artigo.autor;
   secao.hidden = false;
 }
 
-function renderizarUsuario(nome) {
+function renderizarUsuario(nome, admin) {
   if (!nome) return;
+  document.getElementById("linkAdmin").hidden = !admin; // só o administrador vê o painel
   document.getElementById("linkEntrar").hidden = true;
   document.getElementById("linkCriarConta").hidden = true;
   const saudacao = document.getElementById("saudacao");
   saudacao.textContent = "Olá, " + nome;
   saudacao.hidden = false;
+  document.getElementById("botaoSair").hidden = false;
+}
+
+function configurarSair() {
+  document.getElementById("botaoSair").addEventListener("click", function () {
+    fetch("../tela_login/logout.php", { method: "POST" })
+      .then(() => window.location.reload()) // recarrega: o cabeçalho volta a mostrar Entrar
+      .catch(function (erro) {
+        console.error("Erro ao sair:", erro);
+        alert("Não foi possível sair agora. Tente novamente.");
+      });
+  });
 }
 
 function mostrarErroCarregamento(erro) {
@@ -186,5 +212,6 @@ function configurarMenuMobile() {
 document.addEventListener("DOMContentLoaded", () => {
   carregarPagina();
   configurarBusca();
+  configurarSair();
   configurarMenuMobile();
 });

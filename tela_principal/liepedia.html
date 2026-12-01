@@ -29,7 +29,7 @@
     <!--barra de pesquisa-->
     <div class="barra-superior__busca">
       <input type="search" id="campoBusca" placeholder="Pesquisar artigos..." aria-label="Pesquisar artigos">
-      <button id="botaoBusca" aria-label="Pesquisar"><span aria-hidden="true">🔍</span></button>
+      <button id="botaoBusca" aria-label="Pesquisar"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
     </div>
 
     <!--barra lateral de conta-->
@@ -37,6 +37,7 @@
       <a href="../tela_login/login-index.html" class="botao botao--contorno" id="linkEntrar">Entrar</a>
       <a href="../tela_cadastro/cadastro-index.html" class="botao botao--solido" id="linkCriarConta">Criar conta</a>
       <span class="barra-superior__ola" id="saudacao" hidden></span>
+      <button type="button" class="botao botao--contorno" id="botaoSair" hidden>Sair</button>
     </div>
   </header>
 
@@ -48,12 +49,11 @@
     <!--BARRA LATERAL CONTEUDO-->
     <aside class="barra-lateral" id="barraLateral">
       <nav class="barra-lateral__nav">
-        <a href="#" class="ativo" aria-current="page"><span aria-hidden="true">🏠</span>Página principal</a>
-        <a href="#"><span aria-hidden="true">🎲</span>Artigos aleatórios</a>
-        <a href="#"><span aria-hidden="true">👥</span>Comunidade</a>
-        <a href="../tela_artigo/criar_artigo.html"><span aria-hidden="true">✍️</span>Criar artigo</a>
-        <a href="#"><span aria-hidden="true">ℹ️</span>Sobre a Liepedia</a>
-        <a href="#"><span aria-hidden="true">✉️</span>Contato</a>
+        <a href="#" class="ativo" aria-current="page"><span aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>Página principal</a>
+        <a href="../tela_artigo/artigo.html?aleatorio=1"><span aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></span>Artigos aleatórios</a>
+        <a href="../tela_artigo/criar_artigo.html"><span aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>Criar artigo</a>
+        <a href="../tela_admin/admin.html" id="linkAdmin" hidden><span aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>Painel do administrador</a>
+        <a href="../tela_sobre/sobre.html"><span aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>Sobre a Liepedia</a>
       </nav>
 
       <!--Barra lateral dp mini texto-->

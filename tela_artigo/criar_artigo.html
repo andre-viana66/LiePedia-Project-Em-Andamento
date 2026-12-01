@@ -10,7 +10,7 @@
 <body>
   <main class="pagina-artigo">
     <a href="../tela_principal/liepedia.html" class="voltar">← Voltar para a Liepedia</a>
-    <h1>Criar artigo</h1>
+    <h1 id="tituloPagina">Criar artigo</h1>
     <p class="subtitulo">Invente com capricho: quanto mais convincente, melhor a mentira.</p>
 
     <form id="FormularioArtigo" class="formulario-artigo" novalidate>
@@ -23,11 +23,18 @@
       <label for="emoji">Emoji do cartão <span class="dica">(opcional)</span></label>
       <input id="emoji" maxlength="8" placeholder="📄" class="campo-emoji">
 
+      <label for="imagem">Imagem <span class="dica">(opcional, JPG, PNG ou WEBP até 1 MB)</span></label>
+      <input id="imagem" type="file" accept="image/jpeg,image/png,image/webp" class="campo-arquivo">
+      <div class="previa-imagem" id="previaImagem" hidden>
+        <img id="previaImagemImg" alt="Pré-visualização da imagem do artigo">
+        <button type="button" class="botao botao--contorno" id="removerImagem">Remover imagem</button>
+      </div>
+
       <label for="conteudo">Conteúdo</label>
       <textarea id="conteudo" rows="12" required></textarea>
 
       <p id="MensagemErro" class="mensagem mensagem--erro" role="alert"></p>
-      <button type="submit" class="botao botao--solido botao--grande">Publicar artigo</button>
+      <button type="submit" class="botao botao--solido botao--grande" id="botaoPublicar">Publicar artigo</button>
     </form>
   </main>
   <script src="criar_artigo.js"></script>

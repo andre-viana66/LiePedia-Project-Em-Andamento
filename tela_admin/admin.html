@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liepedia — Painel do administrador</title>
+  <link rel="stylesheet" href="../tela_principal/style.css">
+  <link rel="stylesheet" href="../tela_artigo/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="pagina-artigo">
+    <a href="../tela_principal/liepedia.html" class="voltar">← Voltar para a Liepedia</a>
+    <h1>Painel do administrador</h1>
+    <p class="subtitulo">Todos os artigos publicados. Você pode ver, editar ou excluir qualquer um.</p>
+
+    <p id="mensagemAdmin" class="mensagem mensagem--erro" role="alert"></p>
+    <div class="tabela-wrapper">
+      <table class="tabela-admin" id="tabelaArtigos" hidden>
+        <thead>
+          <tr><th>Título</th><th>Autor</th><th>Data</th><th>Ações</th></tr>
+        </thead>
+        <tbody id="corpoTabela"></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
